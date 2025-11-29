@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Executive Brief: Cloud Finance and the New Cold War - China vs. America in Global Payments">
+    <title>Cloud Finance and the New Cold War | Executive Brief</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #0d1b2a;
+            --color-secondary: #415a77;
+            --color-accent-china: #b91c1c;
+            --color-accent-usa: #1d4ed8;
+            --color-text: #1f2937;
+            --color-text-muted: #4b5563;
+            --color-bg: #ffffff;
+            --color-bg-alt: #f3f4f6;
+            --color-border: #d1d5db;
+            --font-base: 16px;
+            --spacing-unit: 8px;
+        }
+
+        /* Skip link for keyboard navigation */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 16px;
+            background: var(--color-primary);
+            color: #fff;
+            padding: 12px 24px;
+            z-index: 9999;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            font-size: var(--font-base);
+            line-height: 1.7;
+            color: var(--color-text);
+            background: var(--color-bg);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px 24px 120px;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 60px 40px 120px;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        a:focus,
+        button:focus {
+            outline: 3px solid var(--color-secondary);
+            outline-offset: 2px;
+        }
+
+        a:focus:not(:focus-visible),
+        button:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--color-secondary);
+            outline-offset: 2px;
+        }
+
+        header {
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 32px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 640px) {
+            header {
+                padding-bottom: 40px;
+                margin-bottom: 50px;
+            }
+        }
+
+        .doc-type {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-muted);
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: var(--color-secondary);
+            font-weight: 400;
+        }
+
+        main {
+            margin-bottom: 48px;
+        }
+
+        section {
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--color-secondary);
+            display: inline-block;
+        }
+
+        p {
+            margin-bottom: 16px;
+            font-size: 1rem;
+            color: var(--color-text);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .column h2 {
+            color: var(--color-primary);
+        }
+
+        .china h2 {
+            border-color: var(--color-accent-china);
+            color: var(--color-accent-china);
+        }
+
+        .usa h2 {
+            border-color: var(--color-accent-usa);
+            color: var(--color-accent-usa);
+        }
+
+        .highlight-box {
+            background: var(--color-bg-alt);
+            padding: 20px;
+            border-left: 4px solid var(--color-secondary);
+            margin: 24px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        @media (min-width: 640px) {
+            .highlight-box {
+                padding: 24px;
+            }
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-style: italic;
+            color: var(--color-text);
+        }
+
+        .item {
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .comparison-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+        }
+
+        .comparison-item {
+            padding: 20px;
+            background: var(--color-bg-alt);
+            border-radius: 4px;
+        }
+
+        .comparison-item h3 {
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-muted);
+            margin-bottom: 12px;
+        }
+
+        .comparison-item p {
+            font-size: 0.9375rem;
+            margin-bottom: 0;
+        }
+
+        .outlook-section {
+            background: var(--color-primary);
+            color: #fff;
+            padding: 32px 24px;
+            margin: 48px -24px;
+            border-radius: 0;
+        }
+
+        @media (min-width: 640px) {
+            .outlook-section {
+                padding: 40px;
+                margin: 48px -40px;
+            }
+        }
+
+        @media (min-width: 968px) {
+            .outlook-section {
+                border-radius: 8px;
+                margin: 48px 0;
+            }
+        }
+
+        .outlook-section h2 {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .outlook-section p {
+            color: #e5e7eb;
+        }
+
+        .outlook-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .outlook-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .outlook-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+        }
+
+        .outlook-item {
+            padding: 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 4px;
+        }
+
+        .outlook-item h3 {
+            font-size: 0.875rem;
+            color: #93c5fd;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .outlook-item p {
+            font-size: 0.9375rem;
+            margin-bottom: 0;
+        }
+
+        .bottom-line {
+            border-top: 1px solid var(--color-border);
+            padding-top: 40px;
+        }
+
+        .bottom-line h2 {
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .key-points {
+            display: grid;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .key-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .key-point-marker {
+            width: 8px;
+            height: 8px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            margin-top: 10px;
+            flex-shrink: 0;
+        }
+
+        .key-point p {
+            margin-bottom: 0;
+        }
+
+        .challenges {
+            margin-top: 24px;
+        }
+
+        .challenge-row {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .challenge-label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        .challenge-text {
+            font-size: 0.9375rem;
+            color: var(--color-text);
+        }
+
+        /* Floating Button - Accessible & Responsive */
+        .floating-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(13, 27, 42, 0.35);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 1000;
+            min-height: 48px;
+            min-width: 48px;
+        }
+
+        @media (min-width: 640px) {
+            .floating-btn {
+                bottom: 32px;
+                right: 32px;
+                padding: 14px 24px;
+            }
+        }
+
+        .floating-btn:hover {
+            background: #1b263b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(13, 27, 42, 0.45);
+        }
+
+        .floating-btn:focus {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        .floating-btn:active {
+            transform: translateY(0);
+        }
+
+        .floating-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .floating-btn-text {
+            display: none;
+        }
+
+        @media (min-width: 480px) {
+            .floating-btn-text {
+                display: inline;
+            }
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .floating-btn {
+                transition: none;
+            }
+            
+            .floating-btn:hover {
+                transform: none;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --color-text: #000;
+                --color-text-muted: #333;
+                --color-border: #000;
+            }
+
+            .floating-btn {
+                border: 2px solid #fff;
+            }
+
+            .highlight-box {
+                border-left-width: 6px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .floating-btn {
+                display: none;
+            }
+
+            body {
+                padding: 0;
+                max-width: none;
+            }
+
+            .outlook-section {
+                background: #eee;
+                color: #000;
+                margin: 24px 0;
+            }
+
+            .outlook-section h2,
+            .outlook-section p {
+                color: #000;
+            }
+
+            .outlook-item {
+                background: #f5f5f5;
+                border-color: #ccc;
+            }
+
+            .outlook-item h3 {
+                color: #333;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <a href="https://documents.canvigroup.com/external/fbbcf486f056b4f0a8174f189e091439f703fb07833d51b034bcf47b4031ec8c" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="floating-btn"
+       aria-label="Download full report as PDF">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="floating-btn-text">Full Report (PDF)</span>
+    </a>
+
+    <header role="banner">
+        <p class="doc-type">Executive Brief</p>
+        <h1>Cloud Finance and the New Cold War</h1>
+        <p class="subtitle">China vs. America in Global Payments</p>
+    </header>
+
+    <main id="main-content" role="main">
+        <article>
+            <section aria-labelledby="strategic-shift">
+                <h2 id="strategic-shift">The Strategic Shift</h2>
+                <p>Global economic power is moving from railways and oil to algorithms and payment rails. China and the U.S. represent competing models of financial power.</p>
+                
+                <div class="highlight-box" role="note">
+                    <p><strong>China</strong> pursues state-directed integration of Big Tech, banks, and the digital renminbi. <strong>The U.S.</strong> relies on dollar dominance backed by deep markets and trust, but operates a fragmented payments system.</p>
+                </div>
+            </section>
+
+            <div class="two-column">
+                <section class="column china" aria-labelledby="china-advantage">
+                    <h2 id="china-advantage">China's Advantage</h2>
+                    
+                    <div class="item">
+                        <span class="item-title">Cloud Finance:</span> WeChat Pay and Alipay integrated with banks under Party control.
+                    </div>
+                    
+                    <div class="item">
+                        <span class="item-title">Digital Renminbi (e-CNY):</span> Wallets issued by the People's Bank of China; bypasses banks and the dollar.
+                    </div>
+                    
+                    <div class="item">
+                        <span class="item-title">Strategic Use Cases:</span> German firms could pay Chinese suppliers directly in RMB. Saudi Arabia and others hedge against dollar seizure risk by shifting reserves partially into Chinese rails.
+                    </div>
+                    
+                    <div class="item">
+                        <span class="item-title">Geopolitical Goal:</span> Create a seamless, state-backed "payment superhighway" that challenges U.S. financial hegemony.
+                    </div>
+                </section>
+
+                <section class="column usa" aria-labelledby="usa-advantage">
+                    <h2 id="usa-advantage">America's Advantage</h2>
+                    
+                    <div class="item">
+                        <span class="item-title">Dollar Strengths:</span> Deepest capital markets, rule of law, liquidity, and global network effects.
+                    </div>
+                    
+                    <div class="item">
+                        <span class="item-title">FedNow & RTP:</span> Instant domestic payments infrastructure.
+                    </div>
+                    
+                    <div class="item">
+                        <span class="item-title">Stablecoin Regulation:</span> GENIUS Act enables compliant, programmable digital dollars for global trade.
+                    </div>
+                    
+                    <div class="item">
+                        <span class="item-title">Tokenized Treasuries:</span> Digital safe assets as 24/7 collateral. Wholesale CBDC pilots modernize cross-border settlement.
+                    </div>
+                    
+                    <div class="item">
+                        <span class="item-title">Geopolitical Anchor:</span> Trust in U.S. institutions remains unmatched.
+                    </div>
+                </section>
+            </div>
+
+            <section aria-labelledby="comparative-insights">
+                <h2 id="comparative-insights">Comparative Insights</h2>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <h3>Efficiency vs. Trust</h3>
+                        <p>China offers speed but at the cost of surveillance and convertibility risk. The U.S. offers institutional trust but slower rails.</p>
+                    </div>
+                    <div class="comparison-item">
+                        <h3>Centralization vs. Innovation</h3>
+                        <p>China achieves seamlessness via central control. The U.S. fosters innovation through market rivalry.</p>
+                    </div>
+                    <div class="comparison-item">
+                        <h3>Key Challenges</h3>
+                        <p>Both face obstacles: China with surveillance concerns and trust deficits; the U.S. with regulatory paralysis and sanctions overuse.</p>
+                    </div>
+                </div>
+
+                <div class="challenges" role="list" aria-label="Challenges by country">
+                    <div class="challenge-row" role="listitem">
+                        <span class="challenge-label">China</span>
+                        <span class="challenge-text">Surveillance, capital controls, global trust deficit</span>
+                    </div>
+                    <div class="challenge-row" role="listitem">
+                        <span class="challenge-label">U.S.</span>
+                        <span class="challenge-text">Regulatory paralysis, bank resistance, sanctions overuse</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="outlook-section" aria-labelledby="forward-outlook">
+                <h2 id="forward-outlook">Forward Outlook</h2>
+                <p>Fragmentation, not displacement. The world is moving toward multiple parallel systems.</p>
+                
+                <div class="outlook-grid">
+                    <div class="outlook-item">
+                        <h3>U.S. Dollar Rails</h3>
+                        <p>Remain central, especially in reserves and capital markets.</p>
+                    </div>
+                    <div class="outlook-item">
+                        <h3>China's Expansion</h3>
+                        <p>Influence grows regionally via Belt and Road trade and mBridge pilots.</p>
+                    </div>
+                    <div class="outlook-item">
+                        <h3>Regional Systems</h3>
+                        <p>Stablecoins, digital euros, and rupees supplement both major systems.</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 24px;"><strong>Strategic Stakes:</strong> The contest is over who sets the rules of digital finance — data, governance, compliance, and geopolitical leverage.</p>
+            </section>
+
+            <section class="bottom-line" aria-labelledby="bottom-line">
+                <h2 id="bottom-line">Bottom Line</h2>
+                
+                <div class="key-points" role="list">
+                    <div class="key-point" role="listitem">
+                        <div class="key-point-marker" aria-hidden="true"></div>
+                        <p>The U.S. dollar is not about to collapse, but nor is it unchallenged.</p>
+                    </div>
+                    <div class="key-point" role="listitem">
+                        <div class="key-point-marker" aria-hidden="true"></div>
+                        <p>China's e-CNY will not replace the dollar globally, but it will carve out significant regional corridors.</p>
+                    </div>
+                    <div class="key-point" role="listitem">
+                        <div class="key-point-marker" aria-hidden="true"></div>
+                        <p>The future is plurality: states and firms hedging between systems.</p>
+                    </div>
+                    <div class="key-point" role="listitem">
+                        <div class="key-point-marker" aria-hidden="true"></div>
+                        <p>Decisions made now — on regulation, technology, and alliances — will shape the global financial order for decades.</p>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+</body>
+</html>
